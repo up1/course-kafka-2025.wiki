@@ -8,7 +8,14 @@
   * Zookepper
   * Schema registry
 
-File `docker-compose.yml`
+### Download images
+```
+$docker image pull confluentinc/cp-zookeeper:7.7.2
+$docker image pull confluentinc/cp-kafka:7.7.2
+$docker image pull confluentinc/cp-schema-registry:7.5.7
+```
+
+### File `docker-compose.yml`
 ```
 services:
   zookeeper:
@@ -33,13 +40,10 @@ services:
     environment:
       ZOOKEEPER_SASL_ENABLED: 'false'
       KAFKA_BROKER_ID: 1
-      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
-      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
-      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
-      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
-      KAFKA_SERVER_PROPERTIES: |
-        auto.create.topics.enable=true
-        offsets.topic.replication.factor=1
+      KAFKA_ZOOKEEPER_CONNECT: 'zookeeper:2181'
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_INTERNAL:PLAINTEXT
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,PLAINTEXT_INTERNAL://localhost:19092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
     networks:
       - kafka-network
 
