@@ -13,6 +13,7 @@
 $docker image pull confluentinc/cp-zookeeper:7.7.2
 $docker image pull confluentinc/cp-kafka:7.7.2
 $docker image pull confluentinc/cp-schema-registry:7.5.7
+$docker image pull provectuslabs/kafka-ui
 ```
 
 ### File `docker-compose.yml`
@@ -63,6 +64,17 @@ services:
     networks:
       - kafka-network
 
+  kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    ports:
+      - 8080:8080
+    environment:
+      DYNAMIC_CONFIG_ENABLED: 'true'
+      KAFKA_CLUSTERS_0_NAME: local
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9092
+    networks:
+      - kafka-network
+
 networks:
   kafka-network:
 ```
@@ -78,3 +90,4 @@ $docker compose ps
 List of URLs
 * Kafka bootstrap server :: http://localhost:19092
 * Schema registry :: http://localhost:8081
+* UI for Kafka :: http://localhost:8080
