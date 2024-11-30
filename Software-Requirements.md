@@ -1,0 +1,76 @@
+# Software Requirements
+* [Docker](https://www.docker.com/products/docker-desktop/)
+* [VS Code](https://code.visualstudio.com/)
+
+## Example of Docker file
+* Images
+  * Kafka broker
+  * Zookepper
+  * Schema registry
+
+File `docker-compose.yml`
+```
+services:
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.7.2
+    container_name: zookeeper
+    hostname: zookeeper
+    ports:
+      - "2181:2181"
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+    networks:
+      - kafka-network
+
+  kafka:
+    image: confluentinc/cp-kafka:7.7.2
+    container_name: kafka
+    hostname: kafka
+    ports:
+      - "9092:9092"
+    depends_on:
+      - zookeeper
+    environment:
+      ZOOKEEPER_SASL_ENABLED: 'false'
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_SERVER_PROPERTIES: |
+        auto.create.topics.enable=true
+        offsets.topic.replication.factor=1
+    networks:
+      - kafka-network
+
+  schema-registry:
+    image: confluentinc/cp-schema-registry:7.5.7
+    hostname: schema-registry
+    depends_on:
+      - kafka
+    ports:
+      - "8081:8081"
+    environment:
+      SCHEMA_REGISTRY_HOST_NAME: schema-registry
+      SCHEMA_REGISTRY_KAFKASTORE_CONNECTION_URL: 'zookeeper:2181'
+      SCHEMA_REGISTRY_LISTENERS: http://schema-registry:8081
+      SCHEMA_REGISTRY_KAFKASTORE_BOOTSTRAP_SERVERS: PLAINTEXT://kafka-1:9092,PLAINTEXT_INTERNAL://localhost:19092
+      SCHEMA_REGISTRY_DEBUG: 'true'
+    networks:
+      - kafka-network
+
+networks:
+  kafka-network:
+```
+
+Run in command line
+```
+$docker compose up -d
+
+$docker compose ps
+
+```
+
+List of URLs
+* Kafka bootstrap server :: http://localhost:19092
+* Schema registry :: http://localhost:8081
