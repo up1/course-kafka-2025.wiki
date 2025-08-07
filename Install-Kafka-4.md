@@ -8,3 +8,7 @@
 * An SSD disk at least 64 GB in size is highly recommended
 * JVM heap size of at least 1 GB is recommended
 * Number of KRaft controllers >= 3 
+
+
+## Install Kafka with docker
+* https://github.com/apache/kafka
