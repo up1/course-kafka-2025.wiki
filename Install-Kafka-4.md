@@ -7,5 +7,4 @@
 * Dedicated CPU core should be considered when the server is shared
 * An SSD disk at least 64 GB in size is highly recommended
 * JVM heap size of at least 1 GB is recommended
-
 * Number of KRaft controllers >= 3 
