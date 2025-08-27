@@ -11,3 +11,8 @@
 ```
 compression.type=none
 ```
+
+### Reference websites
+* https://www.confluent.io/blog/apache-kafka-message-compression/
+
+
