@@ -7,7 +7,7 @@
 * gzip
 * none = default
 
-Producer and Broker
+[Producer](https://docs.confluent.io/platform/current/installation/configuration/producer-configs.html), [Topic](https://docs.confluent.io/platform/current/installation/configuration/topic-configs.html) and [Broker](https://docs.confluent.io/platform/current/installation/configuration/broker-configs.html)
 ```
-compression.type=
+compression.type=none
 ```
