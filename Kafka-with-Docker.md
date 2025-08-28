@@ -34,3 +34,16 @@ services:
       KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: broker:19092
 
 ```
+
+## Step 2 :: Start Kafka
+```
+docker  compose up -d broker
+```
+
+## Step 3 :: Start Kafka UI
+```
+docker  compose up -d kafka-ui
+```
+
+Go to UI
+* http://localhost:8080/
